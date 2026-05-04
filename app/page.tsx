@@ -8,43 +8,6 @@ import { Footer } from '@/components/footer'
 
 export default async function HomePage() {
   const supabase = await createClient()
-  
-  // Get current user
-  const { data: { user } } = await supabase.auth.getUser()
-  
-  let userInfo = null
-  if (user) {
-    // Check if customer
-    const { data: customer } = await supabase
-      .from('customer')
-      .select('*')
-      .eq('customer_id', user.id)
-      .single()
-    
-    if (customer) {
-      userInfo = {
-        email: user.email!,
-        role: 'customer' as const,
-        name: `${customer.first_name} ${customer.last_name}`
-      }
-    } else {
-      // Check if employee
-      const { data: employee } = await supabase
-        .from('employee')
-        .select('*')
-        .eq('employee_id', user.id)
-        .single()
-      
-      if (employee) {
-        userInfo = {
-          email: user.email!,
-          role: employee.role,
-          name: `${employee.first_name} ${employee.last_name}`
-        }
-      }
-    }
-  }
-
   // Fetch featured cars
   const { data: cars } = await supabase
     .from('car')
@@ -64,7 +27,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar user={userInfo} />
+      <Navbar />
       <main className="flex-1">
         <HeroSection />
         <FeaturedCars cars={cars || []} />

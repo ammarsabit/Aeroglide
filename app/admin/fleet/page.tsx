@@ -14,6 +14,8 @@ import {
   Wrench
 } from 'lucide-react'
 
+import { VehicleDialog } from '@/components/admin/vehicle-dialog'
+
 async function getFleetData() {
   const supabase = await createClient()
   
@@ -58,10 +60,12 @@ export default async function FleetManagementPage() {
             Manage your vehicle inventory across all branches
           </p>
         </div>
-        <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
-          <Plus className="h-4 w-4 mr-2" />
-          Add Vehicle
-        </Button>
+        <VehicleDialog categories={categories} branches={branches}>
+          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Plus className="h-4 w-4 mr-2" />
+            Add Vehicle
+          </Button>
+        </VehicleDialog>
       </div>
 
       {/* Stats by Category */}
@@ -167,9 +171,11 @@ export default async function FleetManagementPage() {
                     </div>
 
                     <div className="flex gap-2 mt-4">
-                      <Button variant="outline" size="sm" className="flex-1">
-                        Edit
-                      </Button>
+                      <VehicleDialog vehicle={car} categories={categories} branches={branches}>
+                        <Button variant="outline" size="sm" className="flex-1">
+                          Edit
+                        </Button>
+                      </VehicleDialog>
                       <Button variant="outline" size="sm" className="flex-1">
                         History
                       </Button>

@@ -1,22 +1,13 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { EmployeeSidebar } from '@/components/dashboard/employee-sidebar'
-import { 
-  LayoutDashboard, 
-  Wrench,
-  Car, 
-  AlertTriangle,
-  ClipboardList,
-  CheckCircle
-} from 'lucide-react'
-
 const navItems = [
-  { href: '/technician', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/technician/maintenance', label: 'Maintenance', icon: Wrench },
-  { href: '/technician/vehicles', label: 'Vehicles', icon: Car },
-  { href: '/technician/damage-reports', label: 'Damage Reports', icon: AlertTriangle },
-  { href: '/technician/inspections', label: 'Inspections', icon: ClipboardList },
-  { href: '/technician/completed', label: 'Completed Jobs', icon: CheckCircle },
+  { href: '/technician', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { href: '/technician/maintenance', label: 'Maintenance', icon: 'Wrench' },
+  { href: '/technician/vehicles', label: 'Vehicles', icon: 'Car' },
+  { href: '/technician/damage-reports', label: 'Damage Reports', icon: 'AlertTriangle' },
+  { href: '/technician/inspections', label: 'Inspections', icon: 'ClipboardList' },
+  { href: '/technician/completed', label: 'Completed Jobs', icon: 'CheckCircle' },
 ]
 
 export default async function TechnicianLayout({

@@ -1,26 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { EmployeeSidebar } from '@/components/dashboard/employee-sidebar'
-import { 
-  LayoutDashboard, 
-  Users,
-  Car, 
-  DollarSign,
-  BarChart3,
-  Calendar,
-  FileText,
-  Settings
-} from 'lucide-react'
-
 const navItems = [
-  { href: '/manager', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/manager/fleet', label: 'Fleet Management', icon: Car },
-  { href: '/manager/team', label: 'Team', icon: Users },
-  { href: '/manager/reservations', label: 'Reservations', icon: Calendar },
-  { href: '/manager/revenue', label: 'Revenue', icon: DollarSign },
-  { href: '/manager/analytics', label: 'Analytics', icon: BarChart3 },
-  { href: '/manager/reports', label: 'Reports', icon: FileText },
-  { href: '/manager/settings', label: 'Branch Settings', icon: Settings },
+  { href: '/manager', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { href: '/manager/fleet', label: 'Fleet Management', icon: 'Car' },
+  { href: '/manager/team', label: 'Team', icon: 'Users' },
+  { href: '/manager/reservations', label: 'Reservations', icon: 'Calendar' },
+  { href: '/manager/revenue', label: 'Revenue', icon: 'DollarSign' },
+  { href: '/manager/analytics', label: 'Analytics', icon: 'BarChart3' },
+  { href: '/manager/reports', label: 'Reports', icon: 'FileText' },
+  { href: '/manager/settings', label: 'Branch Settings', icon: 'Settings' },
 ]
 
 export default async function ManagerLayout({

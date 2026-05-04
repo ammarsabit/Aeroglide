@@ -18,40 +18,6 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   const params = await searchParams
   const supabase = await createClient()
 
-  // Get current user
-  const { data: { user } } = await supabase.auth.getUser()
-  
-  let userInfo = null
-  if (user) {
-    const { data: customer } = await supabase
-      .from('customer')
-      .select('*')
-      .eq('customer_id', user.id)
-      .single()
-    
-    if (customer) {
-      userInfo = {
-        email: user.email!,
-        role: 'customer' as const,
-        name: `${customer.first_name} ${customer.last_name}`
-      }
-    } else {
-      const { data: employee } = await supabase
-        .from('employee')
-        .select('*')
-        .eq('employee_id', user.id)
-        .single()
-      
-      if (employee) {
-        userInfo = {
-          email: user.email!,
-          role: employee.role,
-          name: `${employee.first_name} ${employee.last_name}`
-        }
-      }
-    }
-  }
-
   // Build query
   let query = supabase
     .from('car')
@@ -99,7 +65,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar user={userInfo} />
+      <Navbar />
       <main className="flex-1">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}

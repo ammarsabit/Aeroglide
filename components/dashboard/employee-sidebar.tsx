@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { LogOut, Menu, X, Home } from 'lucide-react'
 import { useState } from 'react'
+import * as Icons from 'lucide-react'
 import { LucideIcon } from 'lucide-react'
 
 interface NavItem {
   href: string
   label: string
-  icon: LucideIcon
+  icon: string
 }
 
 interface EmployeeSidebarProps {
@@ -78,6 +79,7 @@ export function EmployeeSidebar({ employee, navItems, basePath }: EmployeeSideba
         {navItems.map((item) => {
           const isActive = pathname === item.href || 
             (item.href !== basePath && pathname.startsWith(item.href))
+          const Icon = Icons[item.icon as keyof typeof Icons] as LucideIcon || Icons.HelpCircle
           
           return (
             <Link
@@ -91,7 +93,7 @@ export function EmployeeSidebar({ employee, navItems, basePath }: EmployeeSideba
                   : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent'
               )}
             >
-              <item.icon className="h-5 w-5" />
+              <Icon className="h-5 w-5" />
               {item.label}
             </Link>
           )

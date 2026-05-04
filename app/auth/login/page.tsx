@@ -36,19 +36,7 @@ export default function LoginPage() {
     }
 
     if (data.user) {
-      // Check user type and redirect accordingly
-      const { data: customer } = await supabase
-        .from('customer')
-        .select('*')
-        .eq('customer_id', data.user.id)
-        .single()
-
-      if (customer) {
-        toast.success('Welcome back!')
-        router.push('/portal')
-        return
-      }
-
+      // Check if employee first
       const { data: employee } = await supabase
         .from('employee')
         .select('*')
@@ -73,6 +61,19 @@ export default function LoginPage() {
           default:
             router.push('/')
         }
+        return
+      }
+
+      // Check if customer
+      const { data: customer } = await supabase
+        .from('customer')
+        .select('*')
+        .eq('customer_id', data.user.id)
+        .single()
+
+      if (customer) {
+        toast.success('Welcome back!')
+        router.push('/portal')
         return
       }
 

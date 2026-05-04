@@ -1,22 +1,13 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { EmployeeSidebar } from '@/components/dashboard/employee-sidebar'
-import { 
-  LayoutDashboard, 
-  Calendar, 
-  Car, 
-  Users, 
-  FileText,
-  ClipboardCheck
-} from 'lucide-react'
-
 const navItems = [
-  { href: '/clerk', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/clerk/reservations', label: 'Reservations', icon: Calendar },
-  { href: '/clerk/rentals', label: 'Rentals', icon: Car },
-  { href: '/clerk/customers', label: 'Customers', icon: Users },
-  { href: '/clerk/inspections', label: 'Inspections', icon: ClipboardCheck },
-  { href: '/clerk/reports', label: 'Reports', icon: FileText },
+  { href: '/clerk', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { href: '/clerk/reservations', label: 'Reservations', icon: 'Calendar' },
+  { href: '/clerk/rentals', label: 'Rentals', icon: 'Car' },
+  { href: '/clerk/customers', label: 'Customers', icon: 'Users' },
+  { href: '/clerk/inspections', label: 'Inspections', icon: 'ClipboardCheck' },
+  { href: '/clerk/reports', label: 'Reports', icon: 'FileText' },
 ]
 
 export default async function ClerkLayout({

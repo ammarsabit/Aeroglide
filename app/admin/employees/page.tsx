@@ -11,6 +11,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 
+import { EmployeeDialog } from '@/components/admin/employee-dialog'
+
 async function getEmployees() {
   const supabase = await createClient()
   
@@ -25,8 +27,15 @@ async function getEmployees() {
   return employees || []
 }
 
+async function getBranches() {
+  const supabase = await createClient()
+  const { data: branches } = await supabase.from('branch').select('*')
+  return branches || []
+}
+
 export default async function EmployeeManagementPage() {
   const employees = await getEmployees()
+  const branches = await getBranches()
 
   const roleColors: Record<string, string> = {
     Admin: 'bg-accent text-accent-foreground',
@@ -44,10 +53,12 @@ export default async function EmployeeManagementPage() {
             Manage your team across all branches
           </p>
         </div>
-        <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
-          <UserPlus className="h-4 w-4 mr-2" />
-          Add Employee
-        </Button>
+        <EmployeeDialog branches={branches}>
+          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <UserPlus className="h-4 w-4 mr-2" />
+            Add Employee
+          </Button>
+        </EmployeeDialog>
       </div>
 
       {/* Stats */}
@@ -130,9 +141,11 @@ export default async function EmployeeManagementPage() {
                         Hired {new Date(employee.hire_date).toLocaleDateString()}
                       </div>
                     </div>
-                    <Button variant="outline" size="sm">
-                      Edit
-                    </Button>
+                    <EmployeeDialog employee={employee} branches={branches}>
+                      <Button variant="outline" size="sm">
+                        Edit
+                      </Button>
+                    </EmployeeDialog>
                   </div>
                 </div>
               ))
